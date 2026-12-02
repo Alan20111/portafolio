@@ -310,6 +310,26 @@ export const casos = [
   },
 ];
 
+// Productos propios, listos para usar: cada uno tiene su página en un subdominio y se licencia por equipo.
+// La imagen va en img/productos/<slug>.webp (y .jpg), una captura real del programa.
+export const productos = [
+  {
+    slug: 'ventafacil',
+    nombre: 'VentaFácil',
+    tipo: 'Punto de venta para Windows',
+    estado: 'Disponible',
+    resumen: 'Cobra rápido con lector o báscula, vende a granel y mayoreo, haz devoluciones, lleva tu inventario y conecta tu oficina con tu tienda. Sigue funcionando aunque se vaya el internet.',
+    puntos: [
+      'Hecho junto con una semillera: letras grandes y todo a la mano con el teclado.',
+      'Imprime tickets aunque la impresora no tenga controlador; también cajón, lector y báscula.',
+      '30 días de prueba completos; después, una licencia por computadora y para siempre.',
+    ],
+    etiquetas: ['Windows 7 a 11', 'Sin internet', 'Granel y mayoreo', 'Oficina y tienda'],
+    sitio: 'https://ventafacil.alanmendez.dev',
+    descarga: 'https://ventafacil.alanmendez.dev/descargas/VentaFacil.exe',
+  },
+];
+
 export const faq = [
   {
     p: '¿Cómo es el soporte?',

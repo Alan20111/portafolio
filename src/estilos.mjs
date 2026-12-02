@@ -160,6 +160,28 @@ section{padding:112px 0}
 .link-mas{font-size:14px;font-weight:500;color:var(--copper);align-self:flex-start;border-bottom:1px solid transparent}
 .link-mas:hover{border-bottom-color:var(--copper)}
 
+/* Productos: software propio listo para usar (captura a la izquierda, ficha a la derecha) */
+.productos{display:grid;gap:16px}
+.producto{background:var(--card);border-radius:var(--r-card);overflow:hidden;display:grid}
+.producto-img{display:block;overflow:hidden;background:var(--panel);border-bottom:1px solid var(--hair)}
+.producto-img picture{display:block;height:100%}
+.producto-img img{width:100%;height:auto;transition:transform .35s ease}
+.producto:hover .producto-img img{transform:scale(1.03)}
+@media(min-width:900px){
+  .producto{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .producto-img{border-bottom:0;border-right:1px solid var(--hair)}
+  .producto-img img{height:100%;object-fit:cover;object-position:left top}
+}
+.producto-body{padding:32px;display:flex;flex-direction:column;gap:16px}
+.producto .eyebrow{margin-bottom:10px}
+.producto h3{font-family:var(--font-display);font-weight:400;font-size:34px;line-height:1.1;letter-spacing:.01em}
+.producto h3 a:hover{color:var(--copper)}
+.producto .resumen{color:var(--fog);font-size:16px;line-height:1.5}
+.producto .ventajas{margin:0;gap:10px}
+.producto .ventajas li{font-size:15px}
+.producto .caso-acc .btn{flex:0 1 auto}
+@media(max-width:600px){.producto-body{padding:24px}.producto h3{font-size:28px}}
+
 /* Credenciales (página de caso) */
 .cred{border:1px solid var(--hair2);border-radius:var(--r-card);padding:12px 14px;font-size:14px;display:grid;gap:6px;background:var(--canvas)}
 .cred .row{display:flex;align-items:center;justify-content:space-between;gap:8px}

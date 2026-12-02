@@ -2,7 +2,7 @@
 // Uso: node src/build.mjs   (después: ./src/generar-pdf.sh para los PDFs de 1 página)
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { sitio, casos, faq } from './datos.mjs';
+import { sitio, casos, productos, faq } from './datos.mjs';
 import { cssIndex, cssCaso, cssDetalle, fuentesHead, cssSistema } from './estilos.mjs';
 import { raiz, esc, wa, waCaso, v, ESTADOS, nombrePdf, ico, cabecera, navegacion, pie, portada, portadaOg } from './componentes.mjs';
 
@@ -30,6 +30,27 @@ const tarjetaCaso = (c) => {
   </div>
 </article>`;
 };
+
+/* ---------- Tarjeta de producto (captura, qué hace, puntos clave y cómo conseguirlo) ---------- */
+const tarjetaProducto = (p) => `
+<article class="producto" id="producto-${p.slug}">
+  <a class="producto-img" href="${esc(p.sitio)}" target="_blank" rel="noopener" data-track="producto_abrir" data-producto="${p.slug}" aria-label="Ver ${esc(p.nombre)}">
+    <picture><source srcset="${v(`img/productos/${p.slug}.webp`)}" type="image/webp"><img src="${v(`img/productos/${p.slug}.jpg`)}" width="1366" height="704" alt="Pantalla de ${esc(p.nombre)}" loading="lazy" decoding="async"></picture>
+  </a>
+  <div class="producto-body">
+    <div class="caso-top">
+      <div><span class="eyebrow">${esc(p.tipo)}</span><h3><a href="${esc(p.sitio)}" target="_blank" rel="noopener" data-track="producto_abrir" data-producto="${p.slug}">${esc(p.nombre)}</a></h3></div>
+      <span class="estado e-prod">${esc(p.estado)}</span>
+    </div>
+    <p class="resumen">${esc(p.resumen)}</p>
+    <ul class="ventajas">${p.puntos.map((t) => `<li>${ico.check}<span>${esc(t)}</span></li>`).join('')}</ul>
+    <div class="stack">${p.etiquetas.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+    <div class="caso-acc">
+      <a class="btn btn-sm" href="${esc(p.sitio)}" target="_blank" rel="noopener" data-track="producto_abrir" data-producto="${p.slug}">Conocer ${esc(p.nombre)} →</a>
+      <a class="btn btn-sm" href="${esc(p.descarga)}" data-track="producto_descarga" data-producto="${p.slug}">${ico.bajar} Descargar prueba</a>
+    </div>
+  </div>
+</article>`;
 
 /* ---------- JSON-LD ---------- */
 const jsonld = JSON.stringify([
@@ -133,7 +154,7 @@ const index = `${cabecera({
 })}
 </head>
 <body>
-${navegacion({ enlaces: [['Casos', '#casos'], ['Planes', '#planes'], ['Sobre mí', '#sobre-mi'], ['FAQ', '#faq'], ['Contacto', '#contacto']] })}
+${navegacion({ enlaces: [['Casos', '#casos'], ['Productos', '#productos'], ['Planes', '#planes'], ['Sobre mí', '#sobre-mi'], ['FAQ', '#faq'], ['Contacto', '#contacto']] })}
 
 <header class="hero">
   <div class="wrap">
@@ -215,6 +236,13 @@ ${navegacion({ enlaces: [['Casos', '#casos'], ['Planes', '#planes'], ['Sobre mí
   </div>
 </section>
 
+<section class="alt" id="productos">
+  <div class="wrap">
+    <div class="sec-head"><h2>Productos.</h2><p>Programas míos, listos para usar en tu negocio: los descargas, los pruebas gratis y pagas la licencia cuando te convencen.</p></div>
+    <div class="productos">${productos.map(tarjetaProducto).join('')}</div>
+  </div>
+</section>
+
 
 
 <section id="sobre-mi">
@@ -284,7 +312,7 @@ const paginaCaso = (c, i) => {
   return `${cabecera({ titulo: `${c.nombre} · Caso de estudio · Alan Méndez`, descripcion: c.resumen, canonical: `${sitio.dominio}/casos/${c.slug}`, og: portadaOg(c), base: '../', tipo: 'article', extra: `<style>${cssIndex}${cssDetalle}</style>` })}
 </head>
 <body>
-${navegacion({ base: '../', enlaces: [['Casos', '../#casos'], ['Sobre mí', '../#sobre-mi'], ['Contacto', '../#contacto']], cta: { texto: 'Quiero algo así', href: waCaso(c), origen: `caso-${c.slug}` } })}
+${navegacion({ base: '../', enlaces: [['Casos', '../#casos'], ['Productos', '../#productos'], ['Sobre mí', '../#sobre-mi'], ['Contacto', '../#contacto']], cta: { texto: 'Quiero algo así', href: waCaso(c), origen: `caso-${c.slug}` } })}
 
 <main class="detalle">
   <header class="wrap det-head">
