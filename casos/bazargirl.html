@@ -172,14 +172,12 @@ section{padding:112px 0}
 /* Productos: software propio listo para usar (captura a la izquierda, ficha a la derecha) */
 .productos{display:grid;gap:16px}
 .producto{background:var(--card);border-radius:var(--r-card);overflow:hidden;display:grid}
-.producto-img{display:block;overflow:hidden;background:var(--panel);border-bottom:1px solid var(--hair)}
-.producto-img picture{display:block;height:100%}
-.producto-img img{width:100%;height:auto;transition:transform .35s ease}
-.producto:hover .producto-img img{transform:scale(1.03)}
+.producto-img{display:flex;align-items:center;justify-content:center;padding:clamp(18px,3.2vw,36px);background:radial-gradient(55% 75% at 80% 105%,rgba(130,190,255,.5),transparent 62%),radial-gradient(45% 60% at 8% -5%,rgba(0,170,255,.4),transparent 60%),linear-gradient(155deg,#08307a 0%,#0046a0 48%,#0b63db 100%)}
+.producto-img picture{display:block;width:100%;box-shadow:0 16px 36px rgba(0,10,40,.45),0 3px 10px rgba(0,10,40,.3);transition:transform .3s ease}
+.producto-img img{width:100%;height:auto}
+.producto:hover .producto-img picture{transform:translateY(-4px)}
 @media(min-width:900px){
   .producto{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-  .producto-img{border-bottom:0;border-right:1px solid var(--hair)}
-  .producto-img img{height:100%;object-fit:cover;object-position:left top}
 }
 .producto-body{padding:32px;display:flex;flex-direction:column;gap:16px}
 .producto .eyebrow{margin-bottom:10px}

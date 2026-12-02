@@ -35,7 +35,7 @@ const tarjetaCaso = (c) => {
 const tarjetaProducto = (p) => `
 <article class="producto" id="producto-${p.slug}">
   <a class="producto-img" href="${esc(p.sitio)}" target="_blank" rel="noopener" data-track="producto_abrir" data-producto="${p.slug}" aria-label="Ver ${esc(p.nombre)}">
-    <picture><source srcset="${v(`img/productos/${p.slug}.webp`)}" type="image/webp"><img src="${v(`img/productos/${p.slug}.jpg`)}" width="1366" height="704" alt="Pantalla de ${esc(p.nombre)}" loading="lazy" decoding="async"></picture>
+    <picture><source srcset="${v(`img/productos/${p.slug}.webp`)}" type="image/webp"><img src="${v(`img/productos/${p.slug}.jpg`)}" width="1366" height="735" alt="${esc(p.nombre)} abierto en Windows" loading="lazy" decoding="async"></picture>
   </a>
   <div class="producto-body">
     <div class="caso-top">
